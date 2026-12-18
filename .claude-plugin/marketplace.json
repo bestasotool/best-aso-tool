@@ -1,0 +1,8 @@
+{
+  "name": "gato",
+  "owner": { "name": "Gato", "email": "support@gato.app" },
+  "description": "App marketing plugins from Gato.",
+  "plugins": [
+    { "name": "best-aso-tool", "source": "./", "description": "App Store and Google Play optimization with Gato.", "category": "marketing" }
+  ]
+}

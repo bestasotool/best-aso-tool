@@ -1,0 +1,13 @@
+{
+  "name": "best-aso-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node --test",
+    "check:release": "node scripts/check-release.mjs",
+    "package:chatgpt": "npm test && npm run check:release && node scripts/package-chatgpt.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

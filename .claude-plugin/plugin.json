@@ -1,0 +1,12 @@
+{
+  "name": "best-aso-tool",
+  "displayName": "Best ASO Tool",
+  "version": "0.1.0",
+  "description": "App Store and Google Play optimization: research keywords, study competitors, simulate listing drafts, and measure what each release changed. Nothing reaches a store without your approval.",
+  "author": { "name": "Gato", "email": "support@bestasotool.com", "url": "https://gato.app" },
+  "homepage": "https://gato.app",
+  "repository": "https://github.com/bestasotool/best-aso-tool",
+  "license": "LicenseRef-Proprietary",
+  "keywords": ["aso", "app-store", "google-play", "keywords", "app-marketing"],
+  "icon": "./assets/logo.png"
+}

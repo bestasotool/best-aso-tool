@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "best-aso-tool",
+  "version": "0.1.0",
+  "description": "App Store and Google Play optimization: research keywords, study competitors, simulate listing drafts, and measure what each release changed. Nothing reaches a store without your approval.",
+  "author": { "name": "Gato", "email": "support@bestasotool.com", "url": "https://gato.app" },
+  "homepage": "https://gato.app",
+  "repository": "https://github.com/bestasotool/best-aso-tool",
+  "license": "LicenseRef-Proprietary",
+  "keywords": ["aso", "app-store", "google-play", "keywords", "app-marketing"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Best ASO Tool",
+        "shortDescription": "App store keyword optimization",
+        "longDescription": "Find the searches your app can realistically win on the App Store and Google Play, see what competitors rank for, simulate listing drafts against the live listing, and measure what each release changed. Store changes are shown first and sent only after you approve them.",
+        "developerName": "Gato",
+        "category": "Productivity",
+        "capabilities": ["Keyword research", "Competitor keyword gaps", "Listing simulation", "Localization", "Release measurement"],
+        "websiteURL": "https://gato.app",
+        "defaultPrompt": [
+          "Audit my app's store listing and show the biggest gains first.",
+          "Which searches do my competitors win that my app could realistically win?",
+          "Did my last release improve App Store search downloads?"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/start/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            { "description": "Lists the connected apps", "prompt": "Which of my apps are set up in Gato?", "tools_triggered": "gato_aso_list_apps", "expected_behavior": "Lists the project's registered apps without changing anything." },
+            { "description": "Reads the saved keyword list", "prompt": "Show my saved US App Store keywords with their latest scores.", "tools_triggered": "gato_aso_get_keyword_list", "expected_behavior": "Returns saved US keywords with scores and check dates." },
+            { "description": "Shows who holds the top results", "prompt": "Which apps hold the top 10 for 'habit tracker' in the US App Store?", "tools_triggered": "gato_aso_get_top_apps", "expected_behavior": "Lists the current top apps for that search in the US." },
+            { "description": "Checks a draft subtitle", "prompt": "Check whether the subtitle 'Build better daily habits' fits App Store rules for my app.", "tools_triggered": "gato_aso_check_listing", "expected_behavior": "Returns the exact character count and any findings; nothing is saved to the store." },
+            { "description": "Measures a release", "prompt": "Did my latest App Store release change search downloads in the US?", "tools_triggered": "gato_aso_get_release_impact", "expected_behavior": "Relays the measured before-and-after read, saying whether it is preliminary or final." }
+          ],
+          "negative": [
+            { "description": "Search Ads changes are out of scope", "prompt": "Raise all my Apple Search Ads bids by 20%." },
+            { "description": "Paid social creative is out of scope", "prompt": "Generate a Facebook video ad for my app." },
+            { "description": "Website SEO is out of scope", "prompt": "Write meta descriptions for my company website." }
+          ]
+        },
+        "commerce": false
+      }
+    }
+  }
+}
