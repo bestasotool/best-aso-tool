@@ -1,70 +1,51 @@
+// Writes the hosted server's own skills and tool list into this repository.
+// The server decides what is public (`src/mcp/aso-catalog.ts`); nothing is re-derived here.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { GENERATED_SKILLS, inScope } from "./scope.mjs";
+import { GENERATED_SKILLS, outOfScope } from "./scope.mjs";
 
 const [gato, out] = process.argv.slice(2);
 const load = (path: string) => import(pathToFileURL(join(gato, path)).href);
-const { GATO_SKILLS } = await load("src/mcp/skills/index.ts");
-const { GATO_TOOL_ANNOTATIONS } = await load("src/mcp/tool-catalog.ts");
+const { skillsFor } = await load("src/mcp/skills/index.ts");
+const { ASO_TOOL_SNAPSHOT, buildAsoToolMap } = await load("src/mcp/aso-catalog.ts");
 
-type Edit = [label: string, pattern: RegExp, replacement: string];
-
-// Every edit must match, so a reworded source fails the sync instead of leaking through.
-const SKILL_EDITS: Edit[] = [
-  ["loader hint", / (?:Via|Reading through) gato_get_skill\? Ask (?:for them|it for each) by path\./, ""],
-  ["Search Ads writes", /gato_asa_add_keywords, gato_asa_create_campaigns, gato_asa_set_campaign_status, gato_asa_edit_keywords, /, ""],
-  ["Search Ads review", /gato_asa_record_review, /, ""],
+// Phrases the server still serves that mean nothing to someone outside Gato. Each edit must
+// match, so when the server's text is fixed the sync fails here and the edit can be deleted.
+const EDITS: [file: string, from: string, to: string][] = [
+  ["app-store/references/tools-reference.md", "the daily Slack report as one ASO rivals line and ", ""],
+  ["app-store/references/tools-reference.md", "any pending Claude draft", "any pending draft"],
 ];
-// Edits for one skill's SKILL.md only.
-const SKILL_ONLY_EDITS: Record<string, Edit[]> = {
-  "app-store": [["Apple Ads readiness", /, Apple Ads \(gato_aso_get_apple_ads\)/, ""]],
-  "google-play": [],
-};
-const REFERENCE_EDITS: Record<string, Edit[]> = {
-  "app-store": [
-    [
-      "Search Ads section",
-      /^Apple Ads create \(.*\n(?:- .*\n?)+/m,
-      "",
-    ],
-    [
-      "Apple Ads account reads",
-      /^Paid vs organic \(when Apple Ads is connected\):\n- Read gato_aso_get_apple_ads.*\n- For a period question.*\n/m,
-      "Apple's demand data:\n",
-    ],
-    ["Search Ads exception", /; the one exception is the Apple Ads create section's tools[^.]*\./, "."],
-    ["Apple Ads reports", / and its Apple Ads reports\./, "."],
-    ["review draft", /any pending Claude draft/, "any pending draft"],
-    ["Slack report", /the daily Slack report as one ASO rivals line and /, ""],
-  ],
-  "google-play": [],
-};
-
-function apply(text: string, edits: Edit[], where: string): string {
-  return edits.reduce((current, [label, pattern, replacement]) => {
-    if (!pattern.test(current)) throw new Error(`${where}: "${label}" no longer matches the Gato source`);
-    return current.replace(pattern, replacement);
+function edited(file: string, text: string): string {
+  return EDITS.filter(([target]) => target === file).reduce((current, [, from, to]) => {
+    if (!current.includes(from)) throw new Error(`${file}: "${from}" is gone from the server's text; delete its edit`);
+    return current.replace(from, to);
   }, text);
 }
 
-for (const name of GENERATED_SKILLS) {
-  const skill = GATO_SKILLS.find((candidate: { name: string }) => candidate.name === name);
-  if (!skill) throw new Error(`Gato no longer serves the ${name} skill`);
-  rmSync(join(out, "skills", name), { recursive: true, force: true });
+const map = buildAsoToolMap();
+const ids: string[] = [...ASO_TOOL_SNAPSHOT].sort((a, b) => a.localeCompare(b));
+const leaked = ids.filter(outOfScope);
+if (leaked.length) throw new Error(`Out of scope for this plugin: ${leaked.join(", ")}`);
+
+const skills = skillsFor("gato-aso");
+const names = skills.map((skill: { name: string }) => skill.name).sort();
+if (JSON.stringify(names) !== JSON.stringify([...GENERATED_SKILLS].sort())) throw new Error(`The server serves other skills now: ${names.join(", ")}`);
+
+for (const skill of skills) {
+  rmSync(join(out, "skills", skill.name), { recursive: true, force: true });
   for (const file of skill.files) {
-    let text: string = file.text;
-    if (file.path === "SKILL.md") text = apply(text, [...SKILL_EDITS, ...SKILL_ONLY_EDITS[name]], `${name}/SKILL.md`);
-    if (file.path === "references/tools-reference.md") text = apply(text, REFERENCE_EDITS[name], `${name}/${file.path}`);
-    const target = join(out, "skills", name, file.path);
+    const target = join(out, "skills", skill.name, file.path);
     mkdirSync(dirname(target), { recursive: true });
+    const text = edited(`${skill.name}/${file.path}`, file.text);
     writeFileSync(target, text.endsWith("\n") ? text : `${text}\n`);
   }
 }
 
-const tools = Object.fromEntries(
-  Object.entries(GATO_TOOL_ANNOTATIONS).filter(([id]) => inScope(id)).sort(([a], [b]) => a.localeCompare(b)),
-);
+const tools = Object.fromEntries(ids.map((id) => {
+  const { title, readOnlyHint, destructiveHint, idempotentHint, openWorldHint } = map[id].mcp.annotations;
+  return [id, { title, readOnlyHint, destructiveHint, idempotentHint, openWorldHint }];
+}));
 writeFileSync(join(out, "tools.json"), `${JSON.stringify(tools, null, 2)}\n`);
-console.log(`Synced ${GENERATED_SKILLS.join(", ")} and ${Object.keys(tools).length} tools.`);
+console.log(`Synced ${names.join(", ")} and ${ids.length} tools.`);
 process.exit(0);
