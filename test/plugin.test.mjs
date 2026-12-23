@@ -87,7 +87,7 @@ test("the server address is the same everywhere", () => {
   for (const key of ["authorizationUrl", "tokenUrl", "registrationUrl"]) assert.equal(new URL(auth[key]).origin, origin, key);
   const registry = json("server.json");
   assert.deepEqual(registry.remotes, [{ type: "streamable-http", url }]);
-  assert.equal(registry.version, claude.version);
+  assert.equal(registry.name, "com.bestasotool/best-aso-tool");
   assert.ok(registry.description.length <= 100);
   for (const path of ["README.md", "docs/release.md"]) {
     const text = readFileSync(join(root, path), "utf8");

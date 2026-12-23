@@ -31,11 +31,14 @@
 
 ## MCP Registry
 
-`server.json` describes the hosted server for the official MCP Registry (https://registry.modelcontextprotocol.io). `npm test` keeps its version and address in step with the manifests.
+`server.json` describes the hosted server for the official MCP Registry (https://registry.modelcontextprotocol.io). Its `version` is the server's own version, not the plugin's. Its `name` and `version` must match https://bestasotool.com/.well-known/mcp/server-card.json. `npm test` keeps its address in step with the manifests.
+
+The `com.bestasotool/` name needs proof of control of the domain:
 
 1. Install `mcp-publisher` (https://github.com/modelcontextprotocol/registry/releases).
-2. Run `mcp-publisher login github` as a member of the `bestasotool` organization. The `io.github.bestasotool/` name is tied to that login.
-3. Run `mcp-publisher publish` from the repository root.
+2. Create an Ed25519 key, keep it private, and add the TXT record described at https://modelcontextprotocol.io/registry/authentication to the apex of `bestasotool.com`.
+3. Run `mcp-publisher login dns --domain bestasotool.com --private-key <hex key>`.
+4. Run `mcp-publisher validate`, then `mcp-publisher publish`, from the repository root.
 
 ## GitHub
 
