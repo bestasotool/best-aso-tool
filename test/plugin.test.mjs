@@ -79,3 +79,44 @@ test("listing text fits the directory limits", () => {
   assert.ok(ui.defaultPrompt.length <= 3 && ui.defaultPrompt.every((prompt) => prompt.length <= 128));
   for (const asset of [ui.logo, ui.composerIcon, claude.icon, openaiExt.onboardingSkill]) assert.ok(existsSync(join(root, asset)), asset);
 });
+
+test("the server address is the same everywhere", () => {
+  const url = json(".mcp.json").mcpServers["best-aso-tool"].url;
+  const { origin } = new URL(url);
+  const auth = json("mcp.json").mcpServers["best-aso-tool"].extensions["com.openai"].auth;
+  for (const key of ["authorizationUrl", "tokenUrl", "registrationUrl"]) assert.equal(new URL(auth[key]).origin, origin, key);
+  const registry = json("server.json");
+  assert.deepEqual(registry.remotes, [{ type: "streamable-http", url }]);
+  assert.equal(registry.version, claude.version);
+  assert.ok(registry.description.length <= 100);
+  for (const path of ["README.md", "docs/release.md"]) {
+    const text = readFileSync(join(root, path), "utf8");
+    assert.ok(text.includes(url), `${path} names ${url}`);
+    assert.equal(text.match(/ads\.gato\.app/), null, `${path} names the old address`);
+  }
+});
+
+test("the README's tool counts and table match tools.json", () => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const ids = Object.keys(tools);
+  const readOnly = ids.filter((id) => tools[id].readOnlyHint).length;
+  const destructive = ids.filter((id) => tools[id].destructiveHint).length;
+  assert.ok(readme.includes(`| Tools | ${ids.length}, `), "total");
+  assert.ok(readme.includes(`${readOnly} read-only, ${ids.length - readOnly - destructive} that save work in your account, ${destructive} marked destructive`), "split");
+  assert.ok(readme.includes(`The server exposes the ${ids.length} tools`), "tools section total");
+  const rows = readme.split("\n## Tools\n")[1].split("\n## ")[0].split("\n").filter((line) => /^\| .* \| \d+ \| /.test(line));
+  const listed = [];
+  for (const row of rows) {
+    const [, , count, cell] = row.split("|");
+    const names = [...cell.matchAll(/`([a-z_]+)`/g)].map((match) => match[1]);
+    assert.equal(names.length, Number(count), row.split("|")[1].trim());
+    listed.push(...names);
+  }
+  assert.deepEqual(listed.toSorted(), ids.toSorted());
+});
+
+test("the README makes no ranking claim and uses no em dash", () => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  assert.equal(readme.match(/\u2014/), null);
+  assert.ok(readme.includes("is the product's name, not a ranking"));
+});

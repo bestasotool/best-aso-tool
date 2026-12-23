@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bestasotool/best-aso-tool",
+  "title": "Best ASO Tool",
+  "description": "App Store Optimization (ASO) for App Store and Google Play: keywords, listings, release impact.",
+  "version": "0.1.0",
+  "websiteUrl": "https://bestasotool.com",
+  "repository": { "url": "https://github.com/bestasotool/best-aso-tool", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://app.bestasotool.com/mcp" }]
+}

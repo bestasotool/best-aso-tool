@@ -2,12 +2,12 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "best-aso-tool",
   "version": "0.1.0",
-  "description": "App Store and Google Play optimization: research keywords, study competitors, simulate listing drafts, and measure what each release changed. Nothing reaches a store without your approval.",
+  "description": "App Store Optimization (ASO) for the App Store and Google Play: research keywords, study competitors, simulate listing drafts, and measure what each release changed. Nothing reaches a store without your approval.",
   "author": { "name": "Gato", "email": "support@bestasotool.com", "url": "https://gato.app" },
-  "homepage": "https://gato.app",
+  "homepage": "https://bestasotool.com",
   "repository": "https://github.com/bestasotool/best-aso-tool",
   "license": "LicenseRef-Proprietary",
-  "keywords": ["aso", "app-store", "google-play", "keywords", "app-marketing"],
+  "keywords": ["aso", "app-store-optimization", "app-store", "google-play", "keyword-research", "mcp", "mcp-server", "claude", "chatgpt", "app-marketing", "localization"],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -16,8 +16,8 @@
         "longDescription": "Find the searches your app can realistically win on the App Store and Google Play, see what competitors rank for, simulate listing drafts against the live listing, and measure what each release changed. Store changes are shown first and sent only after you approve them.",
         "developerName": "Gato",
         "category": "Productivity",
-        "capabilities": ["Keyword research", "Competitor keyword gaps", "Listing simulation", "Localization", "Release measurement"],
-        "websiteURL": "https://gato.app",
+        "capabilities": ["ASO keyword research", "Competitor keyword gaps", "Listing simulation", "App Store localization", "Release measurement", "ASO audit"],
+        "websiteURL": "https://bestasotool.com",
         "defaultPrompt": [
           "Audit my app's store listing and show the biggest gains first.",
           "Which searches do my competitors win that my app could realistically win?",
