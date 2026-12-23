@@ -30,7 +30,7 @@
       "review": {
         "test_cases": {
           "positive": [
-            { "description": "Lists the connected apps", "prompt": "Which of my apps are set up in Gato?", "tools_triggered": "gato_aso_list_apps", "expected_behavior": "Lists the project's registered apps without changing anything." },
+            { "description": "Lists the connected apps", "prompt": "Which of my apps are set up in Best ASO Tool?", "tools_triggered": "gato_aso_list_apps", "expected_behavior": "Lists the project's registered apps without changing anything." },
             { "description": "Reads the saved keyword list", "prompt": "Show my saved US App Store keywords with their latest scores.", "tools_triggered": "gato_aso_get_keyword_list", "expected_behavior": "Returns saved US keywords with scores and check dates." },
             { "description": "Shows who holds the top results", "prompt": "Which apps hold the top 10 for 'habit tracker' in the US App Store?", "tools_triggered": "gato_aso_get_top_apps", "expected_behavior": "Lists the current top apps for that search in the US." },
             { "description": "Checks a draft subtitle", "prompt": "Check whether the subtitle 'Build better daily habits' fits App Store rules for my app.", "tools_triggered": "gato_aso_check_listing", "expected_behavior": "Returns the exact character count and any findings; nothing is saved to the store." },
