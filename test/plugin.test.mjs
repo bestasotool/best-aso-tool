@@ -120,3 +120,10 @@ test("the README makes no ranking claim and uses no em dash", () => {
   assert.equal(readme.match(/\u2014/), null);
   assert.ok(readme.includes("is the product's name, not a ranking"));
 });
+
+test("the hand-kept manifests and the licence name Best ASO Tool, not the platform", () => {
+  for (const path of ["plugin.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "LICENSE"]) {
+    const text = readFileSync(join(root, path), "utf8").replace(/\bgato_[a-z_]+\b/g, "");
+    assert.equal(text.match(/gato/i), null, `${path} names Gato`);
+  }
+});
