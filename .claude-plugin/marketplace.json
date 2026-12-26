@@ -1,8 +1,8 @@
 {
   "name": "gato",
-  "owner": { "name": "Gato", "email": "support@gato.app" },
+  "owner": { "name": "Gato", "email": "support@bestasotool.com" },
   "description": "App marketing plugins from Gato.",
   "plugins": [
-    { "name": "best-aso-tool", "source": "./", "description": "App Store and Google Play optimization with Gato.", "category": "marketing" }
+    { "name": "best-aso-tool", "source": "./", "description": "App Store Optimization (ASO) for the App Store and Google Play: keyword research, competitor gaps, listing simulation, localization and release measurement.", "category": "marketing" }
   ]
 }

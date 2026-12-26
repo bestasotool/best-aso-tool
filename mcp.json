@@ -3,14 +3,14 @@
   "mcpServers": {
     "best-aso-tool": {
       "type": "streamable-http",
-      "url": "https://ads.gato.app/mcp/gato-aso",
+      "url": "https://app.bestasotool.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "authorizationUrl": "https://ads.gato.app/oauth/authorize",
-            "tokenUrl": "https://ads.gato.app/oauth/token",
-            "registrationUrl": "https://ads.gato.app/oauth/register",
+            "authorizationUrl": "https://app.bestasotool.com/oauth/authorize",
+            "tokenUrl": "https://app.bestasotool.com/oauth/token",
+            "registrationUrl": "https://app.bestasotool.com/oauth/register",
             "client": { "mode": "dcr" },
             "baseScopes": ["mcp"]
           }

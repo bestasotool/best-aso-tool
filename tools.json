@@ -1,419 +1,510 @@
 {
   "gato_aso_approve_cpp_plan": {
+    "title": "Assign custom page keywords",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_approve_creative_assets": {
+    "title": "Place header or search asset",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_approve_listing": {
+    "title": "Write App Store listing",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_approve_play_listing": {
+    "title": "Write Google Play listing",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_approve_screenshots": {
+    "title": "Write screenshots",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_approve_version": {
+    "title": "Create or withdraw version",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_check_listing": {
+    "title": "Check listing drafts",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_copy_screenshots": {
+    "title": "Propose copying screenshots",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_creative_asset_upload_link": {
+    "title": "Get creative asset upload link",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_discover_keywords": {
+    "title": "Discover keywords",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_dismiss_proposal": {
+    "title": "Dismiss proposal",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false
   },
   "gato_aso_draft_cpp_creative": {
+    "title": "Draft custom page screenshots",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_draft_creative_assets": {
+    "title": "Draft header and search assets",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_draft_review_reply": {
+    "title": "Draft review reply",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false
   },
   "gato_aso_generate_rival_strategy": {
+    "title": "Start rival strategy",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_get_apps_overview": {
+    "title": "Show apps overview",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_country_scan": {
+    "title": "Read country scan",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_cpp_creative": {
+    "title": "Read custom page screenshots",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_creative_assets": {
+    "title": "Read header and search assets",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_custom_pages": {
+    "title": "Read custom product pages",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_get_forecast_baseline": {
+    "title": "Read forecast baseline",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_get_hypotheses": {
+    "title": "Read hypotheses",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_keyword_list": {
+    "title": "Read keyword list",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_listing": {
+    "title": "Read App Store listing",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_get_listing_drafts": {
+    "title": "Read listing drafts",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_play_checklist": {
+    "title": "Read Google Play checklist",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_play_listing_traffic": {
+    "title": "Read Google Play listing traffic",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_play_ratings": {
+    "title": "Read Google Play ratings",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_play_release_impact": {
-    "readOnlyHint": true,
+    "title": "Judge Google Play release impact",
+    "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_play_search_terms": {
+    "title": "Read Google Play search terms",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_popularity_source": {
+    "title": "Read popularity source",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_release_impact": {
+    "title": "Read App Store release impact",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "gato_aso_get_release_plan": {
+    "title": "Read release plan",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_rival_report": {
+    "title": "Read rival report",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_rival_strategy": {
+    "title": "Read rival strategy",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_run": {
+    "title": "Read run",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_sales": {
+    "title": "Read sales",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_screenshots": {
+    "title": "Read screenshots",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_get_simulation": {
-    "readOnlyHint": true,
+    "title": "Read simulation result",
+    "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
-    "openWorldHint": false
+    "openWorldHint": true
   },
   "gato_aso_get_to_do": {
+    "title": "Show to do",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_get_top_apps": {
+    "title": "Show top apps for a keyword",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_get_top_terms": {
+    "title": "Show Apple top search terms",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_judge_keyword_relevance": {
+    "title": "Judge keyword relevance",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_list_apps": {
+    "title": "List apps",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_list_listing_sets": {
+    "title": "List listing sets",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_list_reviews": {
+    "title": "List store reviews",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_list_runs": {
+    "title": "List runs",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_mark_play_checklist": {
+    "title": "Mark Google Play checklist item",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false
   },
   "gato_aso_pack_keyword_field": {
+    "title": "Pack keyword field",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_propose_cpp_page": {
+    "title": "Propose custom product page",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_propose_cpp_plan": {
+    "title": "Propose custom page keywords",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_propose_listing": {
+    "title": "Propose listing",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_propose_locale_copy": {
+    "title": "Propose copying a language",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_propose_play_custom_listing": {
+    "title": "Propose Google Play custom listing",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_propose_play_experiment": {
+    "title": "Propose Google Play experiment",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_propose_version": {
+    "title": "Propose next version",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_record_hypotheses": {
+    "title": "Record hypotheses",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_record_learning": {
+    "title": "Record a learning",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_save_listing_drafts": {
+    "title": "Save listing drafts",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": false
   },
   "gato_aso_save_research_run": {
+    "title": "Save research run",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_scan_countries": {
+    "title": "Scan countries for a keyword",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_score_candidates": {
+    "title": "Score candidate listings",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_score_keywords": {
+    "title": "Score keywords",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": true,
     "openWorldHint": true
   },
   "gato_aso_screenshot_upload_link": {
+    "title": "Get screenshot upload link",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_simulate_listing": {
+    "title": "Simulate listing",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_submit_screenshots": {
+    "title": "Submit screenshots",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_suggest_rival_keywords": {
+    "title": "Suggest rival keywords",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_update_keyword_list": {
+    "title": "Update keyword list",
     "readOnlyHint": false,
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": true
   },
   "gato_aso_update_release_log": {
+    "title": "Update release log",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": false
   },
+  "gato_aso_update_release_plan": {
+    "title": "Update release plan",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
   "gato_aso_update_rivals": {
+    "title": "Follow or unfollow rivals",
     "readOnlyHint": false,
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true
   },
+  "gato_get_skill": {
+    "title": "Read an ASO skill",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
   "gato_list_projects": {
+    "title": "List connected projects",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,

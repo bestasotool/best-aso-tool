@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "best-aso-tool": { "type": "http", "url": "https://ads.gato.app/mcp/gato-aso" }
+    "best-aso-tool": { "type": "http", "url": "https://app.bestasotool.com/mcp" }
   }
 }
