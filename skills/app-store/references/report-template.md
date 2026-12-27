@@ -12,7 +12,7 @@ Empty: "No findings beyond the live listing."
 Highest expected gain first. For each:
 - what to change, and where (storefront, language, field);
 - impact as an "up to" range in downloads a day from proven terms, with unproven terms named as not counted, and marked measured or assumed; with a calibration input, also the range it leaves of the Simulator's gain;
-- the evidence: Simulator verdict or score, run id;
+- the evidence: Simulator verdict or score, run id; for an app in launch mode the launch score and its verdict, marked as not a download forecast;
 - risks and side effects (a new language's copied text and screenshots, where real users see it, App Review).
 Never rank by opportunity score alone, and never present an unproven gain as proven.
 Empty: "Keep the current listing — no draft beat it."

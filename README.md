@@ -9,7 +9,7 @@ Best ASO Tool is an ASO tool (App Store Optimization) for the Apple App Store an
 | MCP server | `https://app.bestasotool.com/mcp` (Streamable HTTP, OAuth with dynamic client registration) |
 | Works in | Claude Code, Claude on the web and desktop, ChatGPT, and any MCP client that supports remote servers with OAuth |
 | Stores | Apple App Store (all 175 storefronts) and Google Play (48 storefronts with search ranks) |
-| Tools | 73, listed in [tools.json](tools.json): 32 read-only, 32 that save work in your account, 9 marked destructive (six store approvals, plus dismissing a proposal and editing the saved keyword list or release plan) |
+| Tools | 67, listed in [tools.json](tools.json): 30 read-only, 29 that save work in your account, 8 marked destructive (five store approvals, plus dismissing a proposal and editing the saved keyword list or release plan) |
 | Skills | 7: `start`, `audit`, `competitor-gaps`, `localize`, `release-review`, `app-store`, `google-play` |
 | Access | By invitation. Pricing has not been decided. |
 | Website | https://bestasotool.com |
@@ -93,7 +93,7 @@ The server also serves the App Store and Google Play methods as MCP resources, s
 
 ## Tools
 
-The server exposes the 73 tools in [tools.json](tools.json). Each one declares `readOnlyHint`, `destructiveHint` and `openWorldHint`, so a client can tell reads from writes before calling. A reference with every tool's purpose is at https://bestasotool.com/mcp-tools/.
+The server exposes the 67 tools in [tools.json](tools.json). Each one declares `readOnlyHint`, `destructiveHint` and `openWorldHint`, so a client can tell reads from writes before calling. A reference with every tool's purpose is at https://bestasotool.com/mcp-tools/.
 
 | Group | Count | Tools |
 | --- | --- | --- |
@@ -103,8 +103,8 @@ The server exposes the 73 tools in [tools.json](tools.json). Each one declares `
 | Listing drafts, checks and simulation | 11 | `gato_aso_get_listing`, `gato_aso_list_listing_sets`, `gato_aso_get_listing_drafts`, `gato_aso_save_listing_drafts`, `gato_aso_check_listing`, `gato_aso_simulate_listing`, `gato_aso_get_simulation`, `gato_aso_propose_listing`, `gato_aso_approve_listing`, `gato_aso_approve_play_listing`, `gato_aso_dismiss_proposal` |
 | Localization | 3 | `gato_aso_scan_countries`, `gato_aso_get_country_scan`, `gato_aso_propose_locale_copy` |
 | App Store versions | 2 | `gato_aso_propose_version`, `gato_aso_approve_version` |
-| Screenshots and creative assets | 9 | `gato_aso_get_screenshots`, `gato_aso_copy_screenshots`, `gato_aso_screenshot_upload_link`, `gato_aso_submit_screenshots`, `gato_aso_approve_screenshots`, `gato_aso_get_creative_assets`, `gato_aso_draft_creative_assets`, `gato_aso_creative_asset_upload_link`, `gato_aso_approve_creative_assets` |
-| Custom product pages and Play custom listings | 10 | `gato_aso_get_custom_pages`, `gato_aso_propose_cpp_plan`, `gato_aso_approve_cpp_plan`, `gato_aso_propose_cpp_page`, `gato_aso_draft_cpp_creative`, `gato_aso_get_cpp_creative`, `gato_aso_propose_play_custom_listing`, `gato_aso_propose_play_experiment`, `gato_aso_get_play_checklist`, `gato_aso_mark_play_checklist` |
+| Screenshots | 5 | `gato_aso_get_screenshots`, `gato_aso_copy_screenshots`, `gato_aso_screenshot_upload_link`, `gato_aso_submit_screenshots`, `gato_aso_approve_screenshots` |
+| Custom product pages and Play custom listings | 8 | `gato_aso_get_custom_pages`, `gato_aso_propose_cpp_plan`, `gato_aso_approve_cpp_plan`, `gato_aso_propose_cpp_page`, `gato_aso_propose_play_custom_listing`, `gato_aso_propose_play_experiment`, `gato_aso_get_play_checklist`, `gato_aso_mark_play_checklist` |
 | Release planning, measurement and store reports | 11 | `gato_aso_get_release_plan`, `gato_aso_update_release_plan`, `gato_aso_get_forecast_baseline`, `gato_aso_record_hypotheses`, `gato_aso_get_hypotheses`, `gato_aso_update_release_log`, `gato_aso_record_learning`, `gato_aso_get_release_impact`, `gato_aso_get_play_release_impact`, `gato_aso_get_sales`, `gato_aso_get_play_listing_traffic` |
 | Reviews and ratings | 3 | `gato_aso_list_reviews`, `gato_aso_draft_review_reply`, `gato_aso_get_play_ratings` |
 
