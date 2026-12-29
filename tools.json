@@ -6,13 +6,6 @@
     "idempotentHint": false,
     "openWorldHint": true
   },
-  "gato_aso_approve_creative_assets": {
-    "title": "Place header or search asset",
-    "readOnlyHint": false,
-    "destructiveHint": true,
-    "idempotentHint": false,
-    "openWorldHint": true
-  },
   "gato_aso_approve_listing": {
     "title": "Write App Store listing",
     "readOnlyHint": false,
@@ -55,13 +48,6 @@
     "idempotentHint": false,
     "openWorldHint": true
   },
-  "gato_aso_creative_asset_upload_link": {
-    "title": "Get creative asset upload link",
-    "readOnlyHint": false,
-    "destructiveHint": false,
-    "idempotentHint": false,
-    "openWorldHint": true
-  },
   "gato_aso_discover_keywords": {
     "title": "Discover keywords",
     "readOnlyHint": false,
@@ -75,20 +61,6 @@
     "destructiveHint": true,
     "idempotentHint": false,
     "openWorldHint": false
-  },
-  "gato_aso_draft_cpp_creative": {
-    "title": "Draft custom page screenshots",
-    "readOnlyHint": false,
-    "destructiveHint": false,
-    "idempotentHint": false,
-    "openWorldHint": true
-  },
-  "gato_aso_draft_creative_assets": {
-    "title": "Draft header and search assets",
-    "readOnlyHint": false,
-    "destructiveHint": false,
-    "idempotentHint": false,
-    "openWorldHint": true
   },
   "gato_aso_draft_review_reply": {
     "title": "Draft review reply",
@@ -113,20 +85,6 @@
   },
   "gato_aso_get_country_scan": {
     "title": "Read country scan",
-    "readOnlyHint": true,
-    "destructiveHint": false,
-    "idempotentHint": true,
-    "openWorldHint": false
-  },
-  "gato_aso_get_cpp_creative": {
-    "title": "Read custom page screenshots",
-    "readOnlyHint": true,
-    "destructiveHint": false,
-    "idempotentHint": true,
-    "openWorldHint": false
-  },
-  "gato_aso_get_creative_assets": {
-    "title": "Read header and search assets",
     "readOnlyHint": true,
     "destructiveHint": false,
     "idempotentHint": true,
